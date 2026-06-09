@@ -1,0 +1,1922 @@
+{
+    "item": [
+        {
+            "name": "Detect",
+            "description": "Deepfake / synthetic-media detection.",
+            "item": [
+                {
+                    "id": "994fed17-3897-4762-835e-1b26734b96e4",
+                    "name": "Submit media for deepfake detection",
+                    "request": {
+                        "name": "Submit media for deepfake detection",
+                        "description": {
+                            "content": "Submit a public HTTPS media URL (audio, image, or video) for AI-generated / manipulated-content analysis. Returns a job; poll `GET /detect/{uuid}` until `status` is `completed`. Optional flags add intelligence, source tracing, and visualizations.\n",
+                            "type": "text/plain"
+                        },
+                        "url": {
+                            "path": [
+                                "detect"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": []
+                        },
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "method": "POST",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"url\": \"<uri>\",\n  \"callback_url\": \"<uri>\",\n  \"intelligence\": \"<boolean>\",\n  \"audio_source_tracing\": \"<boolean>\",\n  \"visualize\": \"<boolean>\",\n  \"use_reverse_search\": \"<boolean>\",\n  \"use_ood_detector\": \"<boolean>\",\n  \"zero_retention_mode\": \"<boolean>\",\n  \"model_types\": \"image\",\n  \"frame_length\": 2,\n  \"start_region\": \"<number>\",\n  \"end_region\": \"<number>\"\n}",
+                            "options": {
+                                "raw": {
+                                    "headerFamily": "json",
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "auth": null
+                    },
+                    "response": [
+                        {
+                            "id": "41a854ae-d089-4f74-be22-b19c31ca5cd0",
+                            "name": "Detection job created.",
+                            "originalRequest": {
+                                "url": {
+                                    "path": [
+                                        "detect"
+                                    ],
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "query": [],
+                                    "variable": []
+                                },
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "description": {
+                                            "content": "Added as a part of security scheme: bearer",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Authorization",
+                                        "value": "Bearer <token>"
+                                    }
+                                ],
+                                "method": "POST",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"url\": \"<uri>\",\n  \"callback_url\": \"<uri>\",\n  \"intelligence\": \"<boolean>\",\n  \"audio_source_tracing\": \"<boolean>\",\n  \"visualize\": \"<boolean>\",\n  \"use_reverse_search\": \"<boolean>\",\n  \"use_ood_detector\": \"<boolean>\",\n  \"zero_retention_mode\": \"<boolean>\",\n  \"model_types\": \"image\",\n  \"frame_length\": 2,\n  \"start_region\": \"<number>\",\n  \"end_region\": \"<number>\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "headerFamily": "json",
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "body": "{\n  \"success\": \"<boolean>\",\n  \"item\": {\n    \"uuid\": \"<string>\",\n    \"status\": \"processing\",\n    \"media_type\": \"video\",\n    \"url\": \"<string>\",\n    \"metrics\": {\n      \"label\": \"fake\",\n      \"score\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"aggregated_score\": \"<string>\",\n      \"consistency\": \"<string>\"\n    },\n    \"image_metrics\": {\n      \"label\": \"<string>\",\n      \"score\": \"<number>\",\n      \"ifl\": {\n        \"score\": \"<number>\",\n        \"heatmap\": \"<string>\"\n      }\n    },\n    \"video_metrics\": {\n      \"label\": \"<string>\",\n      \"score\": \"<number>\",\n      \"certainty\": \"<number>\"\n    },\n    \"audio_source_tracing\": {\n      \"label\": \"<string>\",\n      \"error_message\": \"<string>\"\n    },\n    \"intelligence\": {}\n  }\n}",
+                            "cookie": [],
+                            "_postman_previewlanguage": "json"
+                        },
+                        {
+                            "id": "cc1f56f3-8319-4638-9085-f87d63035f70",
+                            "name": "Invalid or missing API key.",
+                            "originalRequest": {
+                                "url": {
+                                    "path": [
+                                        "detect"
+                                    ],
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "query": [],
+                                    "variable": []
+                                },
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "description": {
+                                            "content": "Added as a part of security scheme: bearer",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Authorization",
+                                        "value": "Bearer <token>"
+                                    }
+                                ],
+                                "method": "POST",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"url\": \"<uri>\",\n  \"callback_url\": \"<uri>\",\n  \"intelligence\": \"<boolean>\",\n  \"audio_source_tracing\": \"<boolean>\",\n  \"visualize\": \"<boolean>\",\n  \"use_reverse_search\": \"<boolean>\",\n  \"use_ood_detector\": \"<boolean>\",\n  \"zero_retention_mode\": \"<boolean>\",\n  \"model_types\": \"image\",\n  \"frame_length\": 2,\n  \"start_region\": \"<number>\",\n  \"end_region\": \"<number>\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "headerFamily": "json",
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "status": "Unauthorized",
+                            "code": 401,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "body": "{\n  \"success\": \"<boolean>\",\n  \"message\": \"<string>\"\n}",
+                            "cookie": [],
+                            "_postman_previewlanguage": "json"
+                        }
+                    ],
+                    "event": [],
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    }
+                },
+                {
+                    "id": "4ef8e695-48da-4b4f-a412-2766bddff20f",
+                    "name": "List detections",
+                    "request": {
+                        "name": "List detections",
+                        "description": {},
+                        "url": {
+                            "path": [
+                                "detect"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": []
+                        },
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "method": "GET",
+                        "body": {},
+                        "auth": null
+                    },
+                    "response": [
+                        {
+                            "id": "4e8e621b-833b-4569-b83c-77c7017df4e6",
+                            "name": "A page of detections.",
+                            "originalRequest": {
+                                "url": {
+                                    "path": [
+                                        "detect"
+                                    ],
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "query": [],
+                                    "variable": []
+                                },
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "description": {
+                                            "content": "Added as a part of security scheme: bearer",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Authorization",
+                                        "value": "Bearer <token>"
+                                    }
+                                ],
+                                "method": "GET",
+                                "body": {}
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "body": "{\n  \"success\": \"<boolean>\",\n  \"items\": [\n    {\n      \"uuid\": \"<string>\",\n      \"status\": \"failed\",\n      \"media_type\": \"audio\",\n      \"url\": \"<string>\",\n      \"metrics\": {\n        \"label\": \"fake\",\n        \"score\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"aggregated_score\": \"<string>\",\n        \"consistency\": \"<string>\"\n      },\n      \"image_metrics\": {\n        \"label\": \"<string>\",\n        \"score\": \"<number>\",\n        \"ifl\": {\n          \"score\": \"<number>\",\n          \"heatmap\": \"<string>\"\n        }\n      },\n      \"video_metrics\": {\n        \"label\": \"<string>\",\n        \"score\": \"<number>\",\n        \"certainty\": \"<number>\"\n      },\n      \"audio_source_tracing\": {\n        \"label\": \"<string>\",\n        \"error_message\": \"<string>\"\n      },\n      \"intelligence\": {}\n    },\n    {\n      \"uuid\": \"<string>\",\n      \"status\": \"failed\",\n      \"media_type\": \"image\",\n      \"url\": \"<string>\",\n      \"metrics\": {\n        \"label\": \"real\",\n        \"score\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"aggregated_score\": \"<string>\",\n        \"consistency\": \"<string>\"\n      },\n      \"image_metrics\": {\n        \"label\": \"<string>\",\n        \"score\": \"<number>\",\n        \"ifl\": {\n          \"score\": \"<number>\",\n          \"heatmap\": \"<string>\"\n        }\n      },\n      \"video_metrics\": {\n        \"label\": \"<string>\",\n        \"score\": \"<number>\",\n        \"certainty\": \"<number>\"\n      },\n      \"audio_source_tracing\": {\n        \"label\": \"<string>\",\n        \"error_message\": \"<string>\"\n      },\n      \"intelligence\": {}\n    }\n  ]\n}",
+                            "cookie": [],
+                            "_postman_previewlanguage": "json"
+                        },
+                        {
+                            "id": "4ad237b7-ca40-4e15-9a58-683e324b9f4c",
+                            "name": "Invalid or missing API key.",
+                            "originalRequest": {
+                                "url": {
+                                    "path": [
+                                        "detect"
+                                    ],
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "query": [],
+                                    "variable": []
+                                },
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "description": {
+                                            "content": "Added as a part of security scheme: bearer",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Authorization",
+                                        "value": "Bearer <token>"
+                                    }
+                                ],
+                                "method": "GET",
+                                "body": {}
+                            },
+                            "status": "Unauthorized",
+                            "code": 401,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "body": "{\n  \"success\": \"<boolean>\",\n  \"message\": \"<string>\"\n}",
+                            "cookie": [],
+                            "_postman_previewlanguage": "json"
+                        }
+                    ],
+                    "event": [],
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    }
+                },
+                {
+                    "id": "0ecb3d94-a38c-42b3-ac80-4ef82bfacff0",
+                    "name": "Get a detection result",
+                    "request": {
+                        "name": "Get a detection result",
+                        "description": {},
+                        "url": {
+                            "path": [
+                                "detect",
+                                ":uuid"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": [
+                                {
+                                    "type": "any",
+                                    "value": "<string>",
+                                    "key": "uuid",
+                                    "disabled": false,
+                                    "description": {
+                                        "content": "(Required) ",
+                                        "type": "text/plain"
+                                    }
+                                }
+                            ]
+                        },
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "method": "GET",
+                        "body": {},
+                        "auth": null
+                    },
+                    "response": [
+                        {
+                            "id": "5fb2ca9d-339e-4d44-a9ae-e0fd877a250d",
+                            "name": "The detection.",
+                            "originalRequest": {
+                                "url": {
+                                    "path": [
+                                        "detect",
+                                        ":uuid"
+                                    ],
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "query": [],
+                                    "variable": [
+                                        {
+                                            "disabled": false,
+                                            "description": {
+                                                "content": "(Required) ",
+                                                "type": "text/plain"
+                                            },
+                                            "type": "any",
+                                            "value": "<string>",
+                                            "key": "uuid"
+                                        }
+                                    ]
+                                },
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "description": {
+                                            "content": "Added as a part of security scheme: bearer",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Authorization",
+                                        "value": "Bearer <token>"
+                                    }
+                                ],
+                                "method": "GET",
+                                "body": {}
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "body": "{\n  \"success\": \"<boolean>\",\n  \"item\": {\n    \"uuid\": \"<string>\",\n    \"status\": \"processing\",\n    \"media_type\": \"video\",\n    \"url\": \"<string>\",\n    \"metrics\": {\n      \"label\": \"fake\",\n      \"score\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"aggregated_score\": \"<string>\",\n      \"consistency\": \"<string>\"\n    },\n    \"image_metrics\": {\n      \"label\": \"<string>\",\n      \"score\": \"<number>\",\n      \"ifl\": {\n        \"score\": \"<number>\",\n        \"heatmap\": \"<string>\"\n      }\n    },\n    \"video_metrics\": {\n      \"label\": \"<string>\",\n      \"score\": \"<number>\",\n      \"certainty\": \"<number>\"\n    },\n    \"audio_source_tracing\": {\n      \"label\": \"<string>\",\n      \"error_message\": \"<string>\"\n    },\n    \"intelligence\": {}\n  }\n}",
+                            "cookie": [],
+                            "_postman_previewlanguage": "json"
+                        },
+                        {
+                            "id": "0bf65214-eb5a-4896-9035-9c3d3fd10723",
+                            "name": "Resource not found.",
+                            "originalRequest": {
+                                "url": {
+                                    "path": [
+                                        "detect",
+                                        ":uuid"
+                                    ],
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "query": [],
+                                    "variable": [
+                                        {
+                                            "disabled": false,
+                                            "description": {
+                                                "content": "(Required) ",
+                                                "type": "text/plain"
+                                            },
+                                            "type": "any",
+                                            "value": "<string>",
+                                            "key": "uuid"
+                                        }
+                                    ]
+                                },
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "description": {
+                                            "content": "Added as a part of security scheme: bearer",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Authorization",
+                                        "value": "Bearer <token>"
+                                    }
+                                ],
+                                "method": "GET",
+                                "body": {}
+                            },
+                            "status": "Not Found",
+                            "code": 404,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "body": "{\n  \"success\": \"<boolean>\",\n  \"message\": \"<string>\"\n}",
+                            "cookie": [],
+                            "_postman_previewlanguage": "json"
+                        }
+                    ],
+                    "event": [],
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Intelligence",
+            "description": "Structured media analysis and Q&A.",
+            "item": [
+                {
+                    "id": "9f75bb60-2b05-473e-aa9d-238af3461fb8",
+                    "name": "Analyze media for structured intelligence",
+                    "request": {
+                        "name": "Analyze media for structured intelligence",
+                        "description": {
+                            "content": "Standalone media analysis (transcription, translation, speaker info, emotion, scene description, misinformation). Provide `url` or a secure-upload `media_token`.\n",
+                            "type": "text/plain"
+                        },
+                        "url": {
+                            "path": [
+                                "intelligence"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": []
+                        },
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "method": "POST",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"url\": \"<uri>\",\n  \"media_token\": \"<string>\",\n  \"detect_id\": \"<string>\",\n  \"media_type\": \"image\",\n  \"json\": true,\n  \"callback_url\": \"<uri>\"\n}",
+                            "options": {
+                                "raw": {
+                                    "headerFamily": "json",
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "auth": null
+                    },
+                    "response": [
+                        {
+                            "id": "c31a15f1-cebf-486b-8ea5-f0913d88757a",
+                            "name": "Intelligence result (or job).",
+                            "originalRequest": {
+                                "url": {
+                                    "path": [
+                                        "intelligence"
+                                    ],
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "query": [],
+                                    "variable": []
+                                },
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "description": {
+                                            "content": "Added as a part of security scheme: bearer",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Authorization",
+                                        "value": "Bearer <token>"
+                                    }
+                                ],
+                                "method": "POST",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"url\": \"<uri>\",\n  \"media_token\": \"<string>\",\n  \"detect_id\": \"<string>\",\n  \"media_type\": \"image\",\n  \"json\": true,\n  \"callback_url\": \"<uri>\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "headerFamily": "json",
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "body": "{\n  \"success\": \"<boolean>\",\n  \"item\": {\n    \"uuid\": \"<string>\",\n    \"description\": {}\n  }\n}",
+                            "cookie": [],
+                            "_postman_previewlanguage": "json"
+                        },
+                        {
+                            "id": "0287fac3-8a39-4a89-894a-9ff3b79c0f1e",
+                            "name": "Invalid or missing API key.",
+                            "originalRequest": {
+                                "url": {
+                                    "path": [
+                                        "intelligence"
+                                    ],
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "query": [],
+                                    "variable": []
+                                },
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "description": {
+                                            "content": "Added as a part of security scheme: bearer",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Authorization",
+                                        "value": "Bearer <token>"
+                                    }
+                                ],
+                                "method": "POST",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"url\": \"<uri>\",\n  \"media_token\": \"<string>\",\n  \"detect_id\": \"<string>\",\n  \"media_type\": \"image\",\n  \"json\": true,\n  \"callback_url\": \"<uri>\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "headerFamily": "json",
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "status": "Unauthorized",
+                            "code": 401,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "body": "{\n  \"success\": \"<boolean>\",\n  \"message\": \"<string>\"\n}",
+                            "cookie": [],
+                            "_postman_previewlanguage": "json"
+                        }
+                    ],
+                    "event": [],
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    }
+                },
+                {
+                    "id": "b87f50fa-bd61-43cb-8dc0-5730f45034e3",
+                    "name": "List intelligence analyses",
+                    "request": {
+                        "name": "List intelligence analyses",
+                        "description": {},
+                        "url": {
+                            "path": [
+                                "intelligences"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": []
+                        },
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "method": "GET",
+                        "body": {},
+                        "auth": null
+                    },
+                    "response": [
+                        {
+                            "id": "f2133438-34db-4c37-82a2-943693d7dd28",
+                            "name": "A page of analyses.",
+                            "originalRequest": {
+                                "url": {
+                                    "path": [
+                                        "intelligences"
+                                    ],
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "query": [],
+                                    "variable": []
+                                },
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "description": {
+                                            "content": "Added as a part of security scheme: bearer",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Authorization",
+                                        "value": "Bearer <token>"
+                                    }
+                                ],
+                                "method": "GET",
+                                "body": {}
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "body": "{}",
+                            "cookie": [],
+                            "_postman_previewlanguage": "json"
+                        }
+                    ],
+                    "event": [],
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    }
+                },
+                {
+                    "id": "332ec340-0e80-4659-b2f1-27d471dab6c9",
+                    "name": "Get an intelligence analysis",
+                    "request": {
+                        "name": "Get an intelligence analysis",
+                        "description": {},
+                        "url": {
+                            "path": [
+                                "intelligences",
+                                ":uuid"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": [
+                                {
+                                    "type": "any",
+                                    "value": "<string>",
+                                    "key": "uuid",
+                                    "disabled": false,
+                                    "description": {
+                                        "content": "(Required) ",
+                                        "type": "text/plain"
+                                    }
+                                }
+                            ]
+                        },
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "method": "GET",
+                        "body": {},
+                        "auth": null
+                    },
+                    "response": [
+                        {
+                            "id": "60e6edad-f095-4bc6-821b-0b6c723b10d5",
+                            "name": "The analysis.",
+                            "originalRequest": {
+                                "url": {
+                                    "path": [
+                                        "intelligences",
+                                        ":uuid"
+                                    ],
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "query": [],
+                                    "variable": [
+                                        {
+                                            "disabled": false,
+                                            "description": {
+                                                "content": "(Required) ",
+                                                "type": "text/plain"
+                                            },
+                                            "type": "any",
+                                            "value": "<string>",
+                                            "key": "uuid"
+                                        }
+                                    ]
+                                },
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "description": {
+                                            "content": "Added as a part of security scheme: bearer",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Authorization",
+                                        "value": "Bearer <token>"
+                                    }
+                                ],
+                                "method": "GET",
+                                "body": {}
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "body": "{\n  \"success\": \"<boolean>\",\n  \"item\": {\n    \"uuid\": \"<string>\",\n    \"description\": {}\n  }\n}",
+                            "cookie": [],
+                            "_postman_previewlanguage": "json"
+                        }
+                    ],
+                    "event": [],
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    }
+                },
+                {
+                    "id": "2c6127de-b1c2-4c1d-8e3a-905470c08cac",
+                    "name": "Ask a question about a completed detection",
+                    "request": {
+                        "name": "Ask a question about a completed detection",
+                        "description": {
+                            "content": "Ask a natural-language question grounded in a completed detection. Returns a question job; poll `GET /detects/{uuid}/intelligence/{question_uuid}` for the answer. The detection must be `completed` (otherwise 422).\n",
+                            "type": "text/plain"
+                        },
+                        "url": {
+                            "path": [
+                                "detects",
+                                ":uuid",
+                                "intelligence"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": [
+                                {
+                                    "type": "any",
+                                    "value": "<string>",
+                                    "key": "uuid",
+                                    "disabled": false,
+                                    "description": {
+                                        "content": "(Required) ",
+                                        "type": "text/plain"
+                                    }
+                                }
+                            ]
+                        },
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "method": "POST",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"query\": \"<string>\"\n}",
+                            "options": {
+                                "raw": {
+                                    "headerFamily": "json",
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "auth": null
+                    },
+                    "response": [
+                        {
+                            "id": "e863a65a-29b5-41b5-a461-f38a12e79a54",
+                            "name": "Question job created.",
+                            "originalRequest": {
+                                "url": {
+                                    "path": [
+                                        "detects",
+                                        ":uuid",
+                                        "intelligence"
+                                    ],
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "query": [],
+                                    "variable": [
+                                        {
+                                            "disabled": false,
+                                            "description": {
+                                                "content": "(Required) ",
+                                                "type": "text/plain"
+                                            },
+                                            "type": "any",
+                                            "value": "<string>",
+                                            "key": "uuid"
+                                        }
+                                    ]
+                                },
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "description": {
+                                            "content": "Added as a part of security scheme: bearer",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Authorization",
+                                        "value": "Bearer <token>"
+                                    }
+                                ],
+                                "method": "POST",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"query\": \"<string>\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "headerFamily": "json",
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "body": "{\n  \"success\": \"<boolean>\",\n  \"item\": {\n    \"uuid\": \"<string>\",\n    \"query\": \"<string>\",\n    \"answer\": \"<string>\",\n    \"status\": \"failed\"\n  }\n}",
+                            "cookie": [],
+                            "_postman_previewlanguage": "json"
+                        },
+                        {
+                            "id": "6a7368d3-61b7-4ebc-b420-6769c1f93ecf",
+                            "name": "Detection not completed yet.",
+                            "originalRequest": {
+                                "url": {
+                                    "path": [
+                                        "detects",
+                                        ":uuid",
+                                        "intelligence"
+                                    ],
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "query": [],
+                                    "variable": [
+                                        {
+                                            "disabled": false,
+                                            "description": {
+                                                "content": "(Required) ",
+                                                "type": "text/plain"
+                                            },
+                                            "type": "any",
+                                            "value": "<string>",
+                                            "key": "uuid"
+                                        }
+                                    ]
+                                },
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "description": {
+                                            "content": "Added as a part of security scheme: bearer",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Authorization",
+                                        "value": "Bearer <token>"
+                                    }
+                                ],
+                                "method": "POST",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"query\": \"<string>\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "headerFamily": "json",
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "status": "Unprocessable Entity (WebDAV) (RFC 4918)",
+                            "code": 422,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "body": "{\n  \"success\": \"<boolean>\",\n  \"message\": \"<string>\"\n}",
+                            "cookie": [],
+                            "_postman_previewlanguage": "json"
+                        }
+                    ],
+                    "event": [],
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    }
+                },
+                {
+                    "id": "5cf2e8d7-50b5-4909-a2bc-59c0b8f16214",
+                    "name": "Get the answer to a detection question",
+                    "request": {
+                        "name": "Get the answer to a detection question",
+                        "description": {},
+                        "url": {
+                            "path": [
+                                "detects",
+                                ":uuid",
+                                "intelligence",
+                                ":question_uuid"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": [
+                                {
+                                    "type": "any",
+                                    "value": "<string>",
+                                    "key": "uuid",
+                                    "disabled": false,
+                                    "description": {
+                                        "content": "(Required) ",
+                                        "type": "text/plain"
+                                    }
+                                },
+                                {
+                                    "type": "any",
+                                    "value": "<string>",
+                                    "key": "question_uuid",
+                                    "disabled": false,
+                                    "description": {
+                                        "content": "(Required) ",
+                                        "type": "text/plain"
+                                    }
+                                }
+                            ]
+                        },
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "method": "GET",
+                        "body": {},
+                        "auth": null
+                    },
+                    "response": [
+                        {
+                            "id": "14b83867-efa8-41de-bc23-39335049a4b1",
+                            "name": "The answer.",
+                            "originalRequest": {
+                                "url": {
+                                    "path": [
+                                        "detects",
+                                        ":uuid",
+                                        "intelligence",
+                                        ":question_uuid"
+                                    ],
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "query": [],
+                                    "variable": [
+                                        {
+                                            "disabled": false,
+                                            "description": {
+                                                "content": "(Required) ",
+                                                "type": "text/plain"
+                                            },
+                                            "type": "any",
+                                            "value": "<string>",
+                                            "key": "uuid"
+                                        },
+                                        {
+                                            "disabled": false,
+                                            "description": {
+                                                "content": "(Required) ",
+                                                "type": "text/plain"
+                                            },
+                                            "type": "any",
+                                            "value": "<string>",
+                                            "key": "question_uuid"
+                                        }
+                                    ]
+                                },
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "description": {
+                                            "content": "Added as a part of security scheme: bearer",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Authorization",
+                                        "value": "Bearer <token>"
+                                    }
+                                ],
+                                "method": "GET",
+                                "body": {}
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "body": "{\n  \"success\": \"<boolean>\",\n  \"item\": {\n    \"uuid\": \"<string>\",\n    \"query\": \"<string>\",\n    \"answer\": \"<string>\",\n    \"status\": \"failed\"\n  }\n}",
+                            "cookie": [],
+                            "_postman_previewlanguage": "json"
+                        }
+                    ],
+                    "event": [],
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Source Tracing",
+            "description": "Identify which AI platform generated fake audio.",
+            "item": [
+                {
+                    "id": "9e92deed-884a-44e1-a576-ffcb88fd2965",
+                    "name": "List audio source-tracing reports",
+                    "request": {
+                        "name": "List audio source-tracing reports",
+                        "description": {},
+                        "url": {
+                            "path": [
+                                "audio_source_tracings"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": []
+                        },
+                        "method": "GET",
+                        "body": {},
+                        "auth": null
+                    },
+                    "response": [
+                        {
+                            "id": "bdad2eff-b159-479f-8536-7e9ee976c465",
+                            "name": "A page of reports.",
+                            "originalRequest": {
+                                "url": {
+                                    "path": [
+                                        "audio_source_tracings"
+                                    ],
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "query": [],
+                                    "variable": []
+                                },
+                                "header": [
+                                    {
+                                        "description": {
+                                            "content": "Added as a part of security scheme: bearer",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Authorization",
+                                        "value": "Bearer <token>"
+                                    }
+                                ],
+                                "method": "GET",
+                                "body": {}
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "header": [],
+                            "cookie": [],
+                            "_postman_previewlanguage": "text"
+                        }
+                    ],
+                    "event": [],
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    }
+                },
+                {
+                    "id": "df36a464-4b0e-4d40-ac49-c3003c4d58c2",
+                    "name": "Get an audio source-tracing report",
+                    "request": {
+                        "name": "Get an audio source-tracing report",
+                        "description": {},
+                        "url": {
+                            "path": [
+                                "audio_source_tracings",
+                                ":uuid"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": [
+                                {
+                                    "type": "any",
+                                    "value": "<string>",
+                                    "key": "uuid",
+                                    "disabled": false,
+                                    "description": {
+                                        "content": "(Required) ",
+                                        "type": "text/plain"
+                                    }
+                                }
+                            ]
+                        },
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "method": "GET",
+                        "body": {},
+                        "auth": null
+                    },
+                    "response": [
+                        {
+                            "id": "7a62f7e5-c200-48d5-9260-fc5a833261b1",
+                            "name": "The report.",
+                            "originalRequest": {
+                                "url": {
+                                    "path": [
+                                        "audio_source_tracings",
+                                        ":uuid"
+                                    ],
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "query": [],
+                                    "variable": [
+                                        {
+                                            "disabled": false,
+                                            "description": {
+                                                "content": "(Required) ",
+                                                "type": "text/plain"
+                                            },
+                                            "type": "any",
+                                            "value": "<string>",
+                                            "key": "uuid"
+                                        }
+                                    ]
+                                },
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "description": {
+                                            "content": "Added as a part of security scheme: bearer",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Authorization",
+                                        "value": "Bearer <token>"
+                                    }
+                                ],
+                                "method": "GET",
+                                "body": {}
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "body": "{\n  \"success\": \"<boolean>\",\n  \"item\": {\n    \"label\": \"<string>\",\n    \"error_message\": \"<string>\"\n  }\n}",
+                            "cookie": [],
+                            "_postman_previewlanguage": "json"
+                        }
+                    ],
+                    "event": [],
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Watermark",
+            "description": "Apply and detect invisible provenance watermarks.",
+            "item": [
+                {
+                    "id": "dec163c9-a029-49ec-aa60-369c761ba544",
+                    "name": "Apply an invisible watermark",
+                    "request": {
+                        "name": "Apply an invisible watermark",
+                        "description": {
+                            "content": "Embed an invisible watermark for provenance. Send `Prefer: wait` for a synchronous response; otherwise poll `GET /watermark/apply/{uuid}/result`. Works reliably for audio; some image/video inputs are unsupported.\n",
+                            "type": "text/plain"
+                        },
+                        "url": {
+                            "path": [
+                                "watermark",
+                                "apply"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": []
+                        },
+                        "header": [
+                            {
+                                "disabled": false,
+                                "description": {
+                                    "content": "Set to `wait` for a synchronous response. (This can only be one of wait)",
+                                    "type": "text/plain"
+                                },
+                                "key": "Prefer",
+                                "value": "wait"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "method": "POST",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"url\": \"<uri>\",\n  \"strength\": 0.2,\n  \"custom_message\": \"resembleai\"\n}",
+                            "options": {
+                                "raw": {
+                                    "headerFamily": "json",
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "auth": null
+                    },
+                    "response": [
+                        {
+                            "id": "22849abe-aaa3-4aac-a0df-e8f1b7e355ca",
+                            "name": "Watermarked media.",
+                            "originalRequest": {
+                                "url": {
+                                    "path": [
+                                        "watermark",
+                                        "apply"
+                                    ],
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "query": [],
+                                    "variable": []
+                                },
+                                "header": [
+                                    {
+                                        "disabled": false,
+                                        "description": {
+                                            "content": "Set to `wait` for a synchronous response. (This can only be one of wait)",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Prefer",
+                                        "value": "wait"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "description": {
+                                            "content": "Added as a part of security scheme: bearer",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Authorization",
+                                        "value": "Bearer <token>"
+                                    }
+                                ],
+                                "method": "POST",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"url\": \"<uri>\",\n  \"strength\": 0.2,\n  \"custom_message\": \"resembleai\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "headerFamily": "json",
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "body": "{\n  \"success\": \"<boolean>\",\n  \"item\": {\n    \"uuid\": \"<string>\",\n    \"media_type\": \"<string>\",\n    \"watermarked_media\": \"<uri>\"\n  }\n}",
+                            "cookie": [],
+                            "_postman_previewlanguage": "json"
+                        }
+                    ],
+                    "event": [],
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    }
+                },
+                {
+                    "id": "c3d36c93-161d-4161-8797-866e19be1241",
+                    "name": "Get a watermark-apply result",
+                    "request": {
+                        "name": "Get a watermark-apply result",
+                        "description": {},
+                        "url": {
+                            "path": [
+                                "watermark",
+                                "apply",
+                                ":uuid",
+                                "result"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": [
+                                {
+                                    "type": "any",
+                                    "value": "<string>",
+                                    "key": "uuid",
+                                    "disabled": false,
+                                    "description": {
+                                        "content": "(Required) ",
+                                        "type": "text/plain"
+                                    }
+                                }
+                            ]
+                        },
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "method": "GET",
+                        "body": {},
+                        "auth": null
+                    },
+                    "response": [
+                        {
+                            "id": "7db551bf-63eb-4d77-a23b-b9c43b228dd6",
+                            "name": "The watermarked media.",
+                            "originalRequest": {
+                                "url": {
+                                    "path": [
+                                        "watermark",
+                                        "apply",
+                                        ":uuid",
+                                        "result"
+                                    ],
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "query": [],
+                                    "variable": [
+                                        {
+                                            "disabled": false,
+                                            "description": {
+                                                "content": "(Required) ",
+                                                "type": "text/plain"
+                                            },
+                                            "type": "any",
+                                            "value": "<string>",
+                                            "key": "uuid"
+                                        }
+                                    ]
+                                },
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "description": {
+                                            "content": "Added as a part of security scheme: bearer",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Authorization",
+                                        "value": "Bearer <token>"
+                                    }
+                                ],
+                                "method": "GET",
+                                "body": {}
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "body": "{\n  \"success\": \"<boolean>\",\n  \"item\": {\n    \"uuid\": \"<string>\",\n    \"media_type\": \"<string>\",\n    \"watermarked_media\": \"<uri>\"\n  }\n}",
+                            "cookie": [],
+                            "_postman_previewlanguage": "json"
+                        }
+                    ],
+                    "event": [],
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    }
+                },
+                {
+                    "id": "0fd257fb-b476-49ba-9bf0-352c11b3d4e3",
+                    "name": "Detect a watermark",
+                    "request": {
+                        "name": "Detect a watermark",
+                        "description": {
+                            "content": "Check whether media carries a Resemble watermark. Send `Prefer: wait` for a synchronous response. For audio, `metrics.has_watermark` is a per-channel object.\n",
+                            "type": "text/plain"
+                        },
+                        "url": {
+                            "path": [
+                                "watermark",
+                                "detect"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": []
+                        },
+                        "header": [
+                            {
+                                "disabled": false,
+                                "description": {
+                                    "content": "Set to `wait` for a synchronous response. (This can only be one of wait)",
+                                    "type": "text/plain"
+                                },
+                                "key": "Prefer",
+                                "value": "wait"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "method": "POST",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"url\": \"<uri>\"\n}",
+                            "options": {
+                                "raw": {
+                                    "headerFamily": "json",
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "auth": null
+                    },
+                    "response": [
+                        {
+                            "id": "a51086ee-3ce0-46cb-af8f-ebbbd4de44c5",
+                            "name": "Detection result.",
+                            "originalRequest": {
+                                "url": {
+                                    "path": [
+                                        "watermark",
+                                        "detect"
+                                    ],
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "query": [],
+                                    "variable": []
+                                },
+                                "header": [
+                                    {
+                                        "disabled": false,
+                                        "description": {
+                                            "content": "Set to `wait` for a synchronous response. (This can only be one of wait)",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Prefer",
+                                        "value": "wait"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "description": {
+                                            "content": "Added as a part of security scheme: bearer",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Authorization",
+                                        "value": "Bearer <token>"
+                                    }
+                                ],
+                                "method": "POST",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"url\": \"<uri>\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "headerFamily": "json",
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "body": "{\n  \"success\": \"<boolean>\",\n  \"item\": {\n    \"uuid\": \"<string>\",\n    \"media_type\": \"<string>\",\n    \"metrics\": {\n      \"has_watermark\": \"<boolean>\",\n      \"model\": \"<string>\"\n    }\n  }\n}",
+                            "cookie": [],
+                            "_postman_previewlanguage": "json"
+                        }
+                    ],
+                    "event": [],
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Identity",
+            "description": "Speaker identity profiles and matching (beta).",
+            "item": [
+                {
+                    "id": "935375ac-d6c0-4bc3-ab1d-07fd3f3b3a9e",
+                    "name": "Create a voice identity profile (beta)",
+                    "request": {
+                        "name": "Create a voice identity profile (beta)",
+                        "description": {},
+                        "url": {
+                            "path": [
+                                "identity"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": []
+                        },
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "method": "POST",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"audio_url\": \"<uri>\",\n  \"name\": \"<string>\"\n}",
+                            "options": {
+                                "raw": {
+                                    "headerFamily": "json",
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "auth": null
+                    },
+                    "response": [
+                        {
+                            "id": "cec60d50-f60d-495b-aa57-540765499a6f",
+                            "name": "The created identity.",
+                            "originalRequest": {
+                                "url": {
+                                    "path": [
+                                        "identity"
+                                    ],
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "query": [],
+                                    "variable": []
+                                },
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "description": {
+                                            "content": "Added as a part of security scheme: bearer",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Authorization",
+                                        "value": "Bearer <token>"
+                                    }
+                                ],
+                                "method": "POST",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"audio_url\": \"<uri>\",\n  \"name\": \"<string>\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "headerFamily": "json",
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "header": [],
+                            "cookie": [],
+                            "_postman_previewlanguage": "text"
+                        }
+                    ],
+                    "event": [],
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    }
+                },
+                {
+                    "id": "5f5bc672-cca2-468a-8bf6-2fe9e9ac0ebe",
+                    "name": "List identity profiles (beta)",
+                    "request": {
+                        "name": "List identity profiles (beta)",
+                        "description": {},
+                        "url": {
+                            "path": [
+                                "identity"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": []
+                        },
+                        "method": "GET",
+                        "body": {},
+                        "auth": null
+                    },
+                    "response": [
+                        {
+                            "id": "9cc85aed-6d92-4073-b38f-5a69f4fe3e7e",
+                            "name": "A page of identities.",
+                            "originalRequest": {
+                                "url": {
+                                    "path": [
+                                        "identity"
+                                    ],
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "query": [],
+                                    "variable": []
+                                },
+                                "header": [
+                                    {
+                                        "description": {
+                                            "content": "Added as a part of security scheme: bearer",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Authorization",
+                                        "value": "Bearer <token>"
+                                    }
+                                ],
+                                "method": "GET",
+                                "body": {}
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "header": [],
+                            "cookie": [],
+                            "_postman_previewlanguage": "text"
+                        }
+                    ],
+                    "event": [],
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    }
+                },
+                {
+                    "id": "5bb8ae0b-118a-4104-9467-41d6a22f4889",
+                    "name": "Match audio against known identities (beta)",
+                    "request": {
+                        "name": "Match audio against known identities (beta)",
+                        "description": {},
+                        "url": {
+                            "path": [
+                                "identity",
+                                "search"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": []
+                        },
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "method": "POST",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"audio_url\": \"<uri>\",\n  \"top_k\": 5\n}",
+                            "options": {
+                                "raw": {
+                                    "headerFamily": "json",
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "auth": null
+                    },
+                    "response": [
+                        {
+                            "id": "416204b6-1a1e-49a4-81a5-76d726c69175",
+                            "name": "Ranked matches.",
+                            "originalRequest": {
+                                "url": {
+                                    "path": [
+                                        "identity",
+                                        "search"
+                                    ],
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "query": [],
+                                    "variable": []
+                                },
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "description": {
+                                            "content": "Added as a part of security scheme: bearer",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Authorization",
+                                        "value": "Bearer <token>"
+                                    }
+                                ],
+                                "method": "POST",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"audio_url\": \"<uri>\",\n  \"top_k\": 5\n}",
+                                    "options": {
+                                        "raw": {
+                                            "headerFamily": "json",
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "body": "{\n  \"success\": \"<boolean>\",\n  \"item\": [\n    {\n      \"uuid\": \"<string>\",\n      \"name\": \"<string>\",\n      \"confidence\": \"<number>\",\n      \"distance\": \"<number>\"\n    },\n    {\n      \"uuid\": \"<string>\",\n      \"name\": \"<string>\",\n      \"confidence\": \"<number>\",\n      \"distance\": \"<number>\"\n    }\n  ]\n}",
+                            "cookie": [],
+                            "_postman_previewlanguage": "json"
+                        }
+                    ],
+                    "event": [],
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    }
+                }
+            ]
+        }
+    ],
+    "auth": {
+        "type": "bearer",
+        "bearer": [
+            {
+                "type": "any",
+                "value": "{{bearerToken}}",
+                "key": "token"
+            }
+        ]
+    },
+    "event": [],
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "https://app.resemble.ai/api/v2"
+        }
+    ],
+    "info": {
+        "_postman_id": "9f7a519f-d3af-44f9-a807-020605179e61",
+        "name": "Resemble Detect + Intelligence API",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+        "description": {
+            "content": "Deepfake detection, media intelligence, audio source tracing, watermarking, and speaker identity from Resemble AI. Scope: Detect + Intelligence only (no TTS / voice cloning). Most jobs are asynchronous — submit, then poll the resource until `status` is `completed`/`failed`, or supply a `callback_url`. Response payloads are wrapped as `{ \"success\": true, \"item\": { ... } }`.\n\n\nContact Support:\n Name: Resemble AI",
+            "type": "text/plain"
+        }
+    }
+}
